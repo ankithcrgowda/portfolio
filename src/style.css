@@ -210,18 +210,28 @@ span {
 /* Enhanced About Section Styles */
 .about-image-container {
     position: relative;
+    max-width: 420px;
+    margin: 0 auto;
     border-radius: 15px;
     overflow: hidden;
+    /* box-shadow: 0 8px 20px var(--shadow-light); */
 }
 
 .about-image-container img {
+    width: 100%;
+    height: auto;
+    display: block;
     transition: var(--transition-normal);
     filter: grayscale(100%) brightness(1.2);
 }
 
+body.dark-theme .about-image-container {
+    box-shadow: 0 8px 20px var(--shadow-dark);
+}
+
 .about-image-container:hover img {
     transform: scale(1.05);
-    filter: grayscale(50%) brightness(1.2);
+    filter: grayscale(25%) brightness(1.2);
 }
 
 .greeting {
