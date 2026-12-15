@@ -33,9 +33,11 @@
   // Initialize Typed.js
   new Typed(".typed", {
     strings: [
-      "Java Full Stack Web Developer",
-      "Technical Trainer",
-      "AR/VR Enthusiast",
+      "Full Stack Web Developer",
+      "Java Backend Developer",
+      "Spring Boot Developer",
+      "REST API Developer",
+      "Cloud & DevOps Enthusiast"
     ],
     loop: true,
     typeSpeed: 100,
