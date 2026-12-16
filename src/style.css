@@ -105,8 +105,9 @@ header {
 }
 
 .nav-link:hover,
-.nav-link:focus {
-    color: var(--primary-color);
+.nav-link:focus,
+.nav-link.active {
+    color: var(--primary-color) !important;
 }
 
 .nav-link::before {
@@ -122,7 +123,8 @@ header {
 }
 
 .nav-link:hover::before,
-.nav-link:focus::before {
+.nav-link:focus::before,
+.nav-link.active::before {
     visibility: visible;
     width: 100%;
 }
@@ -132,6 +134,7 @@ header {
     padding: clamp(60px, 10vh, 130px) 0;
     margin: 0 auto;
     max-width: 1400px;
+    scroll-margin-top: 250px;
 }
 
 .text-left {
@@ -193,6 +196,7 @@ span {
 /* About Section */
 #about {
     padding: clamp(3rem, 8vh, 5rem) 0;
+    scroll-margin-top: 50px;
 }
 
 #about img {
@@ -253,6 +257,12 @@ body.dark-theme .about-image-container {
     font-size: 1.1rem;
     color: #666;
     font-weight: 400;
+}
+
+#about .about-intro {
+    font-size: 1rem;
+    color: var(--text-dark);
+    text-align: left;
 }
 
 .info-grid {
@@ -352,6 +362,7 @@ body.dark-theme .about-image-container {
 
 /* Projects Section */
 #project {
+    scroll-margin-top: 50px;
     padding: clamp(30px, 5vh, 25px) 15px;
 }
 
@@ -478,6 +489,7 @@ body.dark-theme .about-image-container {
 #skills {
     margin: 5rem auto;
     max-width: 1400px;
+    scroll-margin-top: 50px;
 }
 
 .icon-box {
@@ -592,6 +604,7 @@ body.dark-theme .about-image-container {
 #education {
     margin: 5rem auto 2rem;
     max-width: 1400px;
+    scroll-margin-top: 50px;
 }
 
 .card {
@@ -808,7 +821,8 @@ body.dark-theme #Btn-cv {
 }
 
 /* Dark Theme - About Section */
-body.dark-theme .subtitle {
+body.dark-theme .subtitle,
+body.dark-theme #about .about-intro {
     color: var(--text-gray-dark);
 }
 

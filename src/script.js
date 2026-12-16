@@ -3,7 +3,7 @@
 
   // Function to update active state for navbar links
   const updateNavbarLinks = () => {
-    let navbarlinks = document.querySelectorAll("#navbar .scrollto");
+    let navbarlinks = document.querySelectorAll(".navbar-nav .nav-link");
     navbarlinks.forEach((navbarlink) => {
       navbarlink.addEventListener("click", function () {
         navbarlinks.forEach((link) => link.classList.remove("active"));
@@ -15,15 +15,24 @@
   // Function to update active state based on scroll position
   const navbarlinksActive = () => {
     let position = window.scrollY + 200;
-    let navbarlinks = document.querySelectorAll("#navbar .scrollto");
+    let navbarlinks = document.querySelectorAll(".navbar-nav .nav-link");
+    const atBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 2;
+
+    if (atBottom && navbarlinks.length > 0) {
+      navbarlinks.forEach((link) => link.classList.remove("active"));
+      navbarlinks[navbarlinks.length - 1].classList.add("active");
+      return;
+    }
+
     navbarlinks.forEach((navbarlink) => {
       if (!navbarlink.hash) return;
       let section = document.querySelector(navbarlink.hash);
       if (!section) return;
-      if (
-        position >= section.offsetTop &&
-        position <= section.offsetTop + section.offsetHeight
-      ) {
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      const bottom = top + section.offsetHeight;
+      if (position >= top && position < bottom) {
         navbarlinks.forEach((link) => link.classList.remove("active"));
         navbarlink.classList.add("active");
       }
